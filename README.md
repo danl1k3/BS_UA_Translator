@@ -47,14 +47,6 @@ This branch implements **Option A: Split Services (Gateway + Hosted Inference)**
 flowchart LR
     User["Browser (React + Vite)"] -->|page, SSE, REST| Gateway["FastAPI Gateway + built frontend (one Heroku dyno)"]
     Gateway -->|Gradio HTTP API + Bearer Token| HF["HF ZeroGPU Space (Gradio, NLLB-200)"]
-## Architecture
-
-This branch implements **Option A: Split Services (Gateway + Hosted Inference)**:
-
-```mermaid
-flowchart LR
-    User["Browser (React + Vite)"] -->|page, SSE, REST| Gateway["FastAPI Gateway + built frontend (one Heroku dyno)"]
-    Gateway -->|Gradio HTTP API + Bearer Token| HF["HF ZeroGPU Space (Gradio, NLLB-200)"]
 ```
 
 - **Frontend (`frontend/`)**: React 19 + TypeScript + Tailwind CSS. Text translation, file translation (`.txt`, `.docx`, `.html`) with progress, and inference status badges.
