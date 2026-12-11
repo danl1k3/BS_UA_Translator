@@ -1,0 +1,22 @@
+[project]
+name = "nllb-backend"
+version = "0.1.0"
+description = "Backend of Translator on NLLB-200-600 distilled model"
+readme = "../README.md"
+authors = [
+    { name = "danl1k3", email = "like.danyt@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ctranslate2==4.1.0",
+    "fastapi==0.110.0",
+    "nvidia-ml-py==12.535.133",
+    "psutil==5.9.8",
+    "pydantic==2.6.3",
+    "python-docx==0.8.11",
+    "python-multipart>=0.0.34",
+    "sentencepiece==0.2.0",
+    "setuptools>=84.2.1",
+    "sse-starlette==2.0.0",
+    "uvicorn==0.27.1",
+]
