@@ -1,8 +1,21 @@
+# Virtual environments (uv creates .venv; the image installs its own deps)
+.venv/
+venv/
 env_nllb_backend/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+
+# Model weights: mounted as a volume by docker-compose, not baked into the image
+models/
+
+# Tests and tool caches are not needed at runtime
+tests/
+.pytest_cache/
+.ruff_cache/
+
+# Python bytecode (patterns need **/ to match in subfolders)
+**/__pycache__/
+**/*.py[cod]
+
+# Local secrets and logs
 .env
-models/nllb_int8/*.dll
+.env.*
 *.log
