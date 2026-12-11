@@ -9,10 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
-from .file_translator import FileTranslationManager
-from .monitor import HealthChecker
-from .queue_manager import TranslationQueueManager
-from .translator import NLLBTranslator
+from .core.file_translator import FileTranslationManager
+from .core.monitor import HealthChecker
+from .core.queue_manager import TranslationQueueManager
+from .core.translator import NLLBTranslator
 
 logger = logging.getLogger(__name__)
 

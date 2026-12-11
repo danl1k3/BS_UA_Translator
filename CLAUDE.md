@@ -31,7 +31,7 @@ Neural machine translation web app, default Bosnian (`bos_Latn`) → Ukrainian (
 
 ## Commands
 
-- Backend (from `backend/`, needs model at `backend/models/nllb_int8/` incl. `sentencepiece.bpe.model`): `pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000`
+- Backend (from `backend/`, needs model at `backend/models/nllb_int8/` incl. `sentencepiece.bpe.model`): `uv sync && uv run uvicorn app.main:app --reload --port 8000` (Python 3.10, deps in `pyproject.toml` + `uv.lock`; `requirements.txt` is generated for Docker: `uv export --no-dev --no-hashes --no-emit-project -o requirements.txt`, never edit by hand)
 - Frontend (from `frontend/`): `npm install`, `npm run dev`, `npm run build` (runs `tsc -b`), `npm run lint`
 - Full stack: `docker compose up --build` (backend :8000 with NVIDIA GPU reservation, frontend nginx :80; `VITE_API_URL` is baked at build time)
 - Python tooling is planned (ruff, pytest — `.ruff_cache`/`.pytest_cache` exist), but `pyproject.toml` has no config/deps yet and `backend/tests/` is empty. No frontend tests.
