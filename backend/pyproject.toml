@@ -16,7 +16,27 @@ dependencies = [
     "python-docx==0.8.11",
     "python-multipart>=0.0.34",
     "sentencepiece==0.2.0",
-    "setuptools>=84.2.1",
     "sse-starlette==2.0.0",
     "uvicorn==0.27.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-ra", "-q"]
+pythonpath = ["."]
+testpaths = [
+    "tests"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
 ]
